@@ -3,1112 +3,427 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS NETWORK — Roblox Scripts Hub</title>
+  <title>ALG MC | الموقع الرسمي لسيرفر ماين كرافت</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #070709;
+      --bg-card: #111116;
+      --bg-card-hover: #181820;
+      --border: #262632;
+      --red: #ff2a3c;
+      --red-glow: rgba(255, 42, 60, 0.35);
+      --gold: #ffb800;
+      --gold-glow: rgba(255, 184, 0, 0.25);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --green: #22c55e;
+      --discord: #5865F2;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
 
     body {
-      min-height: 100vh;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(circle at top, #1f1438 0%, #0d0a1a 55%, #07050f 100%);
-      color: #f3efff;
-      padding: 20px 14px 48px;
-    }
-
-    .app-shell {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .hero-card {
-      background: linear-gradient(145deg, rgba(46, 28, 86, 0.85), rgba(22, 14, 44, 0.92));
-      border: 1px solid rgba(179, 136, 255, 0.28);
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-      margin-bottom: 18px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #d8b4fe;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-
-    .hero-sub {
-      font-size: 13.5px;
-      color: #c4b5fd;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    .ad-status-bar {
-      margin-top: 12px;
-      font-size: 12px;
-      color: #ddd6fe;
-      background: rgba(15, 10, 28, 0.65);
-      border: 1px solid rgba(167, 139, 250, 0.22);
-      border-radius: 12px;
-      padding: 7px 12px;
-      display: inline-block;
-    }
+    a { text-decoration: none; color: inherit; }
 
-    .maps-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
-    .map-card {
-      background: rgba(25, 16, 48, 0.88);
-      border: 1px solid rgba(167, 139, 250, 0.22);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+    .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+    .logo span.red { color: var(--red); text-shadow: 0 0 12px var(--red-glow); }
+    .logo span.gold { color: var(--gold); }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { font-size: 0.95rem; font-weight: 600; color: var(--muted); transition: 0.25s; }
+    nav a:hover { color: var(--gold); }
+    .nav-btn {
+      background: var(--discord); color: #fff !important;
+      padding: 8px 18px; border-radius: 10px; font-weight: 700;
+      transition: 0.25s;
     }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 0 18px rgba(88, 101, 242, 0.5); }
 
-    .map-card.open {
-      border-color: rgba(192, 132, 252, 0.55);
-      box-shadow: 0 12px 28px rgba(76, 29, 149, 0.25);
+    /* Hero */
+    .hero {
+      padding: 80px 5% 50px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(255,42,60,0.18), transparent 60%),
+                  radial-gradient(circle at 80% 30%, rgba(255,184,0,0.08), transparent 50%);
     }
-
-    .map-trigger {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      color: inherit;
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      text-align: right;
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; margin-bottom: 20px;
     }
+    .dot { width: 9px; height: 9px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 12px; }
+    .hero h1 span { background: linear-gradient(90deg, var(--red), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto 30px; font-size: 1.05rem; }
 
-    .map-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    /* IP Cards */
+    .ip-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; max-width: 720px; margin: 0 auto 30px;
     }
-
-    .map-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #7c3aed, #a855f7);
-      color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .ip-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; text-align: right;
+      transition: 0.25s; position: relative;
     }
-
-    .map-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .map-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #f5f3ff;
-    }
-
-    .map-meta {
-      font-size: 12px;
-      color: #b794f4;
-    }
-
-    .map-arrow {
-      font-size: 22px;
-      color: #c4b5fd;
-      transition: transform 0.22s ease;
-      line-height: 1;
-    }
-
-    .map-card.open .map-arrow {
-      transform: rotate(-90deg);
-    }
-
-    .map-body {
-      display: none;
-      padding: 0 14px 16px;
-      border-top: 1px solid rgba(167, 139, 250, 0.14);
-    }
-
-    .map-card.open .map-body {
-      display: block;
-    }
-
-    .panel-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 2px 10px;
-    }
-
-    .panel-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #e9d5ff;
-    }
-
-    .panel-count {
-      font-size: 12px;
-      color: #c4b5fd;
-      background: rgba(124, 58, 237, 0.22);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .filter-btn {
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      background: rgba(38, 24, 72, 0.75);
-      color: #ddd6fe;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, #7c3aed, #9333ea);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .script-item {
-      background: rgba(15, 10, 30, 0.82);
-      border: 1px solid rgba(167, 139, 250, 0.18);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .script-item.hidden-by-filter {
-      display: none;
-    }
-
-    .script-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .script-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .badges-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge-verified {
-      font-size: 11px;
-      font-weight: 700;
-      color: #a7f3d0;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .badge-key {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .badge-keyless {
-      font-size: 11px;
-      font-weight: 700;
-      color: #c4b5fd;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.38);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .script-desc {
-      font-size: 12.5px;
-      color: #c7bce6;
-      margin-bottom: 8px;
-      line-height: 1.5;
-    }
-
-    .code-box {
-      background: #070510;
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 11.5px;
-      color: #e9d5ff;
-      overflow-x: auto;
-      white-space: nowrap;
+    .ip-card:hover { border-color: var(--red); box-shadow: 0 0 25px var(--red-glow); transform: translateY(-3px); }
+    .ip-card h3 { font-size: 1rem; color: var(--gold); margin-bottom: 6px; }
+    .ip-val {
+      font-family: monospace; font-size: 1.05rem; background: #0a0a0e;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       direction: ltr;
-      text-align: left;
-      margin-bottom: 8px;
     }
-
-    .copy-script-btn {
-      background: linear-gradient(135deg, #6d28d9, #8b5cf6);
-      color: #fff;
-      border: 0;
-      border-radius: 9px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .copy-btn {
+      background: var(--red); color: #fff; border: none; padding: 6px 12px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+      transition: 0.2s;
     }
+    .copy-btn:hover { background: #e01e30; }
 
-    .bottom-bar {
-      margin-top: 22px;
-      background: rgba(28, 18, 54, 0.88);
-      border: 1px solid rgba(167, 139, 250, 0.25);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 26px; border-radius: 12px; font-weight: 800; font-size: 1rem;
+      border: none; cursor: pointer; transition: 0.25s; display: inline-flex; align-items: center; gap: 8px;
     }
+    .btn-primary { background: linear-gradient(135deg, var(--red), #b80f20); color: #fff; box-shadow: 0 8px 24px var(--red-glow); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-gold { background: rgba(255,184,0,0.12); color: var(--gold); border: 1px solid rgba(255,184,0,0.4); }
+    .btn-gold:hover { background: var(--gold); color: #000; }
 
-    .rainbow-text {
-      font-weight: 800;
-      font-size: 15px;
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px; max-width: 1100px; margin: 20px auto 0; padding: 0 5%;
     }
-
-    .discord-pill {
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(15, 10, 30, 0.85);
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      font-weight: 700;
-      font-size: 13px;
+    .stat-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; text-align: center;
     }
+    .stat-box .num { font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+    .stat-box .label { font-size: 0.85rem; color: var(--muted); }
 
-    .ad-modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 3, 10, 0.78);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+    /* Sections */
+    section { max-width: 1150px; margin: 0 auto; padding: 70px 5% 10px; }
+    .sec-title { text-align: center; margin-bottom: 35px; }
+    .sec-title h2 { font-size: 2rem; font-weight: 900; }
+    .sec-title h2 span { color: var(--red); }
+    .sec-title p { color: var(--muted); font-size: 0.95rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; transition: 0.25s;
     }
+    .card:hover { border-color: rgba(255,184,0,0.45); background: var(--bg-card-hover); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--gold); }
+    .card ul { padding-right: 18px; color: #d1d5db; font-size: 0.95rem; }
+    .card ul li { margin-bottom: 6px; }
 
-    .ad-modal-backdrop.open {
-      display: flex;
+    /* Tabs */
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 22px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
+    .tab-btn.active, .tab-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
 
-    .ad-modal-card {
-      width: 100%;
-      max-width: 430px;
-      background: linear-gradient(155deg, #27174b, #120b24);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    /* Leaderboard Table */
+    .lb-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: #16161d; color: var(--gold); font-size: 0.9rem; }
+    tr:last-child td { border-bottom: none; }
+    .rank-1 { color: #ffd700; font-weight: 900; }
+    .rank-2 { color: #d1d5db; font-weight: 800; }
+    .rank-3 { color: #cd7f32; font-weight: 800; }
+
+    /* Staff Roles */
+    .role-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
     }
+    .r-owner { background: rgba(255,42,60,0.2); color: #ff5c6a; border: 1px solid rgba(255,42,60,0.4); }
+    .r-manager { background: rgba(255,184,0,0.2); color: #ffd24d; border: 1px solid rgba(255,184,0,0.4); }
+    .r-mod { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .r-helper { background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+    .r-bot { background: rgba(88,101,242,0.2); color: #a5b4fc; border: 1px solid rgba(88,101,242,0.4); }
 
-    .ad-modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--green); color: #052e16; font-weight: 800;
+      padding: 12px 24px; border-radius: 12px; opacity: 0; pointer-events: none;
+      transition: 0.3s; z-index: 2000;
     }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    .ad-close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; justify-content: center; align-items: center; padding: 20px; z-index: 1500;
     }
-
-    .ad-close-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; max-width: 480px; width: 100%; padding: 26px;
     }
+    .modal h3 { color: var(--gold); margin-bottom: 10px; }
+    .modal p { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
 
-    .ad-reward-box {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .ad-reward-box h3 {
-      font-size: 16px;
-      color: #ecfdf5;
-      margin-bottom: 4px;
-    }
-
-    .ad-mc-box {
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.3);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .ad-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .toast-popup {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #6d28d9;
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.25s ease;
-      z-index: 1000;
-    }
-
-    .toast-popup.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    footer {
+      text-align: center; padding: 50px 5% 30px; margin-top: 60px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="hero-card">
-      <div class="hero-badge">NEXUS SCRIPTS DIRECTORY</div>
-      <h1 class="hero-title rainbow-text color-cycle">NEXUS NETWORK</h1>
-      <p class="hero-sub">14 ماب من أشهر مابات روبلوكس • 10 سكربتات لكل ماب مع نسخ فوري</p>
-      <div class="ad-status-bar" id="adBarStatus">إعلان كل 30 ث • جاهز</div>
-    </header>
+  <header>
+    <div class="logo">
+      <span>⚔️</span> <span class="red">ALG</span> <span class="gold">MC</span>
+    </div>
+    <nav>
+      <a href="#events">الفعاليات</a>
+      <a href="#leaderboard">المتصدرين</a>
+      <a href="#rules">القوانين</a>
+      <a href="#staff">الإدارة</a>
+      <a href="https://discord.gg/PYdk6ftKJ" target="_blank" class="nav-btn">ديسكورد</a>
+    </nav>
+  </header>
 
-    <div class="maps-stack">
-      <!-- 1. Fisch -->
-      <div class="map-card" id="card-fisch">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-fisch')">
-          <div class="map-left">
-            <span class="map-num">1</span>
-            <div class="map-info">
-              <span class="map-title">ماب الصيد (Fisch)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب الصيد (Fisch) Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-fisch', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-fisch', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-fisch', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Blackhub Fisch Update .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تحديث صيد تلقائي وسحب سريع ومهام متقدمة في Fisch.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/Skibidiking123/Fisch1/refs/heads/main/FischMain"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">SpaceHub Fisch Loader .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">أدوات صيد وتنقل بين الجزر وتجميع السمك.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/ago106/SpaceHub/refs/heads/main/Multi"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Axon Fisch Hub .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">مساعدة في الصيد التلقائي وإدارة الصنارات والبيع.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/axon-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Airflow Fisch Pro .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إعدادات مرنة للصيد المثالي والانتقال للمناطق.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/airflow.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Fisch V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة متكاملة لجمع الخبرة والأسماك النادرة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">UB Hub Fisch NoKey .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">صيد تلقائي وهز وسحب وبيع عن بُعد بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/ub-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Nexus Hub v4 Fisch .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">رمي وسحب تلقائي بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/nexus-v4.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">ShieldTeam Fisch Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تشغيل مباشر بدون كود للصيد والتلفيل.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/shield-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Meng Hub Fisch Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">أدوات صيد خفيفة وسريعة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/meng-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Rinns Fisch Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">إصدار بدون كود للصيد وتجميع العملات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fisch/main/rinns-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-      </div>
+  <main class="hero">
+    <div class="badge"><span class="dot"></span> السيرفر شغال الآن • يدعم Java & Bedrock (مكركة وأصلية)</div>
+    <h1>أهلاً بك في مجتمع <span>ALG MC</span></h1>
+    <p>سيرفر SMP عربي متكامل بإصدار 1.21+ / Paper 26.2 — فعاليات مستمرة، نظام اقتصاد وكوينز، وحماية كاملة من الغش.</p>
 
-      <!-- 2. Blox Fruits -->
-      <div class="map-card" id="card-bf">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-bf')">
-          <div class="map-left">
-            <span class="map-num">2</span>
-            <div class="map-info">
-              <span class="map-title">بلوكس فروت (Blox Fruits)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">بلوكس فروت Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-bf', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-bf', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-bf', 'keyless')">بدون كود (5)</button>
-                                                                                                                                                                                                           </div>
-                                                                                                                                                                                                                     <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Min Gaming Hub BF .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تلفيل تلقائي، مهام، قتال وتنقل بين الجزر.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/Min/refs/heads/main/MinXt2Eng"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">BetaHub BF (Annie) .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">مزرعة مهام متكاملة ورايدات وتطوير الأساليب.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/Anniecreate86/BloxFruits/refs/heads/main/BetaHub-BF"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">BlueX Hub BF .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تلفيل سريع وجمع الموارد والقتال التلقائي.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Redz Hub BF Edition .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إدارة المهام والفواكه والزعماء.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Hoho Hub BF .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">أدوات شاملة للبحار والمهام والتطوير.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Banana Cat Hub NoKey .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">إكمال المهام والقتال التلقائي بدون كود.</p><div class="code-box">repeat wait() until game:IsLoaded() and game.Players.LocalPlayer.Character loadstring(game:HttpGet("https://raw.githubusercontent.com/Chiriku2013/BananaCatHub/refs/heads/main/BananaCatHub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Speed Hub X Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تلفيل وفارم سريع بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">No Lag Hub BF .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">أداء خفيف للمهام والقتال بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/blox-fruits/main/nolag-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Axon BF Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">جمع الصناديق والتنقل بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/blox-fruits/main/axon-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">W-Azure BF Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة بدون كود للمهام والزعماء.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/blox-fruits/main/wazure-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
+    <div class="ip-grid">
+      <div class="ip-card">
+        <h3>☕ Java Edition</h3>
+        <div class="ip-val">
+          <span>alg.halix.gg:32339</span>
+          <button class="copy-btn" onclick="copyText('alg.halix.gg:32339')">نسخ</button>
         </div>
       </div>
-      
-      <!-- 3. Plants Defense -->
-      <div class="map-card" id="card-pd">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-pd')">
-          <div class="map-left">
-            <span class="map-num">3</span>
-            <div class="map-info">
-              <span class="map-title">ماب النباتات (Plants Defense)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب النباتات Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-pd', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-pd', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-pd', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Plants Defense Auto Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">زراعة وترقية النباتات تلقائياً في الموجات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/auto-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Smart Plant Placer .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">توزيع دفاعي تلقائي للنباتات على المسارات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/placer.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Wave Skip & Upgrade .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تخطي الموجات وتطوير الدفاعات بسرعة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/waves.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Sun Farm Pro .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">جمع الطاقة والموارد تلقائياً دون توقف.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/sunfarm.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Defense V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة متكاملة للدفاع عن القاعدة في المستويات الصعبة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Plants Keyless Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تشغيل مباشر بدون كود لإدارة الدفاع.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/keyless-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Collect Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">التقاط المكافآت والموارد تلقائياً بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/keyless-collect.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Fast Upgrade Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">ترقية سريعة للنباتات بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/keyless-upgrade.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite Defense Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">إعدادات خفيفة ومناسبة للأجهزة المتوسطة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Sun Boost Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تعزيز جمع الطاقة الشمسية بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/plants-defense/main/keyless-sun.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
+      <div class="ip-card">
+        <h3>📱 Bedrock Edition</h3>
+        <div class="ip-val" style="margin-bottom:8px;">
+          <span>alg.halix.gg</span>
+          <button class="copy-btn" onclick="copyText('alg.halix.gg')">نسخ IP</button>
         </div>
-      </div>
-      
-      <!-- 4. Timebomb -->
-      <div class="map-card" id="card-tb">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-tb')">
-          <div class="map-left">
-            <span class="map-num">4</span>
-            <div class="map-info">
-              <span class="map-title">ماب تايم بوم (Timebomb)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب تايم بوم Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-tb', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-tb', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-tb', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Timebomb Pro Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">أدوات متقدمة للجولات وتفادي القنبلة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/pro.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Bomb Timer & ESP .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إظهار حامل القنبلة والوقت المتبقي بوضوح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Auto Pass Bomb .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تمرير ذكي وسريع قبل انتهاء العد التنازلي.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/autopass.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Timebomb V2 Hub .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تحكم في الحركة وتنبيهات اللاعبين القريبين.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Timebomb VIP Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إعدادات شاملة للبقاء حتى نهاية الجولة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/vip.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Timebomb Keyless Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">قائمة سريعة بدون كود لجولات Timebomb.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/keyless-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Speed & Jump Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">زيادة السرعة والقفز للهروب السريع بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/keyless-move.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Radar Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">رادار بسيط لمواقع اللاعبين بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/keyless-radar.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite Survival Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة خفيفة للنجاة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Instant Dodge Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">مناورة سريعة لتفادي الضربات بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/timebomb/main/keyless-dodge.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-  </div>
-  
-      <!-- 5. Steal an Egg -->
-      <div class="map-card" id="card-sae">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-sae')">
-          <div class="map-left">
-            <span class="map-num">5</span>
-            <div class="map-info">
-              <span class="map-title">ماب سرقة البيض (Steal an Egg)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب سرقة البيض Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-sae', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-sae', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-sae', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Egg Stealer Pro Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">سرقة البيض والعودة السريعة للقاعدة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/pro.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Rare Egg ESP .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">كشف البيض النادر والمميز عبر الخريطة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Auto Return Base .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">رجوع تلقائي آمن إلى القاعدة بعد الالتقاط.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/return.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Speed & Steal V2 .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">سرعة إضافية وتنقل سريع بين القواعد.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Egg Hub VIP .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">خيارات متقدمة لحماية القاعدة وجمع البيض.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/vip.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Steal Egg Keyless Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تشغيل مباشر بدون كود لسرقة البيض.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/keyless-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Egg Finder Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تحديد مواقع البيض بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/keyless-esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Boost Speed Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">رفع سرعة الحركة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/keyless-speed.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Instant Grab Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">التقاط فوري للبيض بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/keyless-grab.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Base TP Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">انتقال سريع للقاعدة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/steal-an-egg/main/keyless-tp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-      </div>
-      
-      <!-- 6. 99 Nights -->
-      <div class="map-card" id="card-99n">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-99n')">
-          <div class="map-left">
-            <span class="map-num">6</span>
-            <div class="map-info">
-              <span class="map-title">ماب 99 ليلة (99 Nights)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب 99 ليلة Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-99n', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-99n', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-99n', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">CpsHub 99 Nights .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">أدوات شاملة للبقاء في الليالي والغابة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/Rx1m/CpsHub/refs/heads/main/Hub",true))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Foxname Hub 99 Nights .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تغذية النار والوقود وتجميع الموارد.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/foxname.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Voidware 99 Nights .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">جلب الموارد والدفاع التلقائي ضد الأعداء.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/voidware.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">NTT Hub 99 Nights .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تسهيل العثور على المفقودين وإنقاذهم.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/ntt.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">ToastyXD Hub 99 Nights .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إصدار متطور لإدارة الموارد والتنقل الليلي.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/toastyxd.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">99 Nights Keyless Nazuro .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تجميع الموارد والخشب والبقاء 99 ليلة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://nazuro.xyz/99nights"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Kixdev 99 Nights Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">كشف الوحوش والكيانات في الظلام بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/kixdev-keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Wood & Scrap Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">جمع الخشب والخردة تلقائياً بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/keyless-farm.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Speed & Flashlight Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">إضاءة وسرعة حركة أفضل بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/keyless-speed.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite Survival 99 Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة خفيفة بدون كود للنجاة السريعة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/99-nights/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-      </div>
-      
-      <!-- 7. Squid Game -->
-      <div class="map-card" id="card-sg">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-sg')">
-          <div class="map-left">
-            <span class="map-num">7</span>
-            <div class="map-info">
-              <span class="map-title">ماب إنك جيم (Squid Game)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب إنك جيم Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-sg', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-sg', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-sg', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Ink Game Master Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">مساعدة شاملة لمراحل الألعاب والتحديات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/pro.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Auto Win Challenges .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تسهيل اجتياز المراحل والجولات الصعبة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/autowin.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Tug & Glass Hub .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">مساعدة في الجسر الزجاجي وتحديات القوة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Squid ESP & Combat .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إظهار اللاعبين وأدوات القتال في الجولات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/combat.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Squid Game V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة متكاملة لتحسين الأداء في التحديات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Red Light Green Light Keyless .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">مساعدة في مرحلة الضوء الأحمر والأخضر بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/keyless-rlgl.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Glass Bridge ESP Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">توضيح الجسر الزجاجي بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/keyless-glass.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Honeycomb Helper Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">مساعدة في تحدي الحلوى بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/keyless-honeycomb.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Speed Boost Squid Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">سرعة إضافية بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/keyless-speed.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite Survival Squid Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة خفيفة بدون كود للبقاء.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/squid-game/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-      </div>
-
-      <!-- 8. Keyboard -->
-      <div class="map-card" id="card-kb">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-kb')">
-          <div class="map-left">
-            <span class="map-num">8</span>
-            <div class="map-info">
-              <span class="map-title">ماب الكيبورد (Keyboard)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب الكيبورد Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-kb', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-kb', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-kb', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">KeyType Pro Auto Typer .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">كتابة تلقائية سريعة ودقيقة للكلمات والجمل.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/pro-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">WPM Booster & Combo .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">رفع سرعة الكتابة في الدقيقة والحفاظ على السلسلة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/macro.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Smart Word Predictor .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">توقع الكلمات وتجهيزها قبل ظهورها.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/assist.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Keyboard ESP & Stats .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">عرض الإحصائيات والنتائج بشكل مباشر.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/stats.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Keyboard V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة متكاملة لألعاب الكيبورد والسرعة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Keyboard Keyless Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تشغيل مباشر بدون كود لمساعدة الكتابة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/keyless-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Type & Fast Key Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">كتابة سريعة بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/keyless-autotype.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Speed & Movement Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">حركة أسرع داخل الماب بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/keyless-speed.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Anti AFK Keyboard Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">منع الخروج بسبب الخمول بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/keyless-antiafk.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite Keyboard Helper Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة خفيفة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/keyboard/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-  </div>
-                                                         
-      <!-- 9. Brookhaven -->
-      <div class="map-card" id="card-bh">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-bh')">
-          <div class="map-left">
-            <span class="map-num">9</span>
-            <div class="map-info">
-              <span class="map-title">بروك هافن (Brookhaven)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">بروك هافن Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-bh', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-bh', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-bh', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">R4D Brookhaven .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">أدوات شاملة للمنازل والسيارات والتنقل.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/M1dem1/Brookhaven/main/R4D.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">IceHub Brookhaven .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تحكم في السرعة والطيران واللاعبين.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/IceMael7/NewIceHub/main/Brookhaven"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">JulHub Brookhaven .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">خيارات متنوعة للرول بلاي والحركة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/JulHub/Brookhaven/main/Loader.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">SanderX Brookhaven .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة واسعة لأدوات بروك هافن.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/sXPiter666/SanderXV4.0/main/SanderX.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Brookhaven Pro Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إدارة سريعة للتنقل والمركبات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/brookhaven/main/pro.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Redz Brookhaven Keyless .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تشغيل مباشر بدون كود لبروك هافن.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/Brookhaven/main/Keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Chaos RP Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">أدوات رول بلاي خفيفة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/ChaosHub/Brookhaven/main/Keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Vortex RP Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تنقل وحركة سريعة بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/VortexHub/Brookhaven/main/Keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Simple RP Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">قائمة بسيطة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/SimpleHub/Brookhaven/main/Keyless.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Fly & Car Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">طيران وتحكم سريع بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/brookhaven/main/keyless-car.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-      </div>
-
-      <!-- 10. Grow Garden -->
-      <div class="map-card" id="card-gg">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-gg')">
-          <div class="map-left">
-            <span class="map-num">10</span>
-            <div class="map-info">
-              <span class="map-title">جرو أ جاردن (Grow a Garden)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">جرو أ جاردن Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-gg', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-gg', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-gg', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Grow a Garden Pro Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">زراعة وحصاد وبيع تلقائي للحديقة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/pro-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Mutation & Crop ESP .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إظهار الطفرات والمحاصيل المميزة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Fast Money & Gear Farm .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">جمع النقود وتطوير المعدات بسرعة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/money-farm.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Auto Sprinkler & Event .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إدارة الرشاشات والفعاليات تلقائياً.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/event.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Grow Garden V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إصدار متكامل لإدارة الحديقة والبذور.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Grow Garden Keyless Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تشغيل مباشر بدون كود للزراعة والحصاد.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/keyless-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Plant & Harvest Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">زراعة وحصاد تلقائي بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/keyless-farm.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Water & Grow Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">ري ونمو أسرع للمحاصيل بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/keyless-grow.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Sell Crops Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">بيع المحاصيل تلقائياً بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/keyless-sell.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Seed Shop Auto Buy Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">شراء البذور تلقائياً بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/grow-garden/main/keyless-seeds.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-                                                                                                                                       </div>
-                                                                                                                                       
-      <!-- 11. Evade -->
-      <div class="map-card" id="card-evade">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-evade')">
-          <div class="map-left">
-            <span class="map-num">11</span>
-            <div class="map-info">
-              <span class="map-title">ماب إيفيد (Evade)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">ماب إيفيد Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-evade', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-evade', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-evade', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Yin Yang New Evade .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تحكم كامل في السرعة والقفز وتفادي النيكست بوت.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/yinyang-new.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Yin Yang X Evade .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تجميع التذاكر والخبرة تلقائياً في الجولات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/yinyang-x.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Emote Speed & Slide Pro .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تعزيز سرعة الإيموت والانزلاق السريع.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/emote-pro.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Full Player & Bot ESP .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">كشف كامل للبوتات واللاعبين عبر الجدران.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/full-esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Evade V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">إصدار متطور للنجاة والإنقاذ السريع.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Front Jump KDM Keyless .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">قفز وسرعة وحركة لماب Evade بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/caodinhkhoi282-bot/KDM-FRONTJUMP-EVADE/refs/heads/main/main.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Nextbot ESP Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تحديد أماكن البوتات بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/keyless-esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Bhop & Speed Boost Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">قفز وسرعة حركة إضافية بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/keyless-bhop.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Revive Helper Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">مساعدة في إنعاش اللاعبين بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/keyless-revive.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite Evade Runner Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة خفيفة بدون كود للهروب.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/evade/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-      </div>
-
-      <!-- 12. BedWars -->
-      <div class="map-card" id="card-bw">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-bw')">
-          <div class="map-left">
-            <span class="map-num">12</span>
-            <div class="map-info">
-              <span class="map-title">بيد ورز (BedWars)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">بيد ورز Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-bw', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-bw', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-bw', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Axonic BedWars Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">بناء تلقائي و Kill Aura وميزات قتال لـ BedWars.</p><div class="code-box">loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Axonic-Hub-228755"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Vape V4 BedWars .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تكسير الأسرّة بسرعة ودعم الفوز في الجولات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/vape-v4.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">VoidWare BedWars .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تحسين الحركة والقتال القريب.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/voidware.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Sigma BedWars .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">شراء المعدات وتطوير الفريق تلقائياً.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/sigma.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">BedWars V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة متكاملة للقتال والتنقل بين الجزر.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">BedWars Keyless Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تشغيل مباشر بدون كود لبيد ورز.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/keyless-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Kill Aura & Reach Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">مساعدة في الهجوم بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/keyless-aura.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Bridge & Scaffold Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">بناء الجسور تلقائياً أثناء الحركة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/keyless-bridge.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Bed & Resource ESP Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">كشف الأسرّة والموارد بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/keyless-esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite PvP BedWars Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة خفيفة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/bedwars/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-                                                                                                                                                                                                                                           </div>
-                                                                                                                                                                                                                                           
-      <!-- 13. Doors -->
-      <div class="map-card" id="card-doors">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-doors')">
-          <div class="map-left">
-            <span class="map-num">13</span>
-            <div class="map-info">
-              <span class="map-title">دورز (Doors)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">دورز Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-doors', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-doors', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-doors', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Doors by XDeveloper .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">أدوات متقدمة لتخطي الغرف والوحوش في Doors.</p><div class="code-box">loadstring(game:HttpGet("https://codeberg.org/Nother/Doors-script/raw/branch/main/main.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Vynixius Doors .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">مساعدة في الهروب والانتقال بين الغرف.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/vynixius.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Game Enhancer Doors .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">تسهيل تجاوز المراحل والمطاردات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/enhancer.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Sensation V2 Doors .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">حل الأقفال والرموز في الغرف بسهولة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/sensation-v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Doors V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة متكاملة للإضاءة والكشف والمساعدة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">All Floors Keyless Doors .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">سكربت Doors بدون كود للمراحل والغرف.</p><div class="code-box">loadstring(game:HttpGet('https://raw.githubusercontent.com/Eldarovich1/Doors-Script/refs/heads/main/.gitignore'))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Entity Notifier & ESP Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">تنبيه عند ظهور الكيانات بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/keyless-esp.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Key & Lever Finder Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">العثور على المفاتيح والروافع بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/keyless-keys.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Fullbright & Speed Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">إضاءة واضحة وسرعة حركة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/keyless-light.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Lite Doors Helper Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">نسخة خفيفة بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/doors/main/keyless-lite.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-        </div>
-      </div>
-
-      <!-- 14. Fishing -->
-      <div class="map-card" id="card-fishing">
-        <button class="map-trigger" type="button" onclick="toggleMap('card-fishing')">
-          <div class="map-left">
-            <span class="map-num">14</span>
-            <div class="map-info">
-              <span class="map-title">صيد السمك (Fishing)</span>
-              <span class="map-meta">10 سكربتات • نسخ فوري</span>
-            </div>
-          </div>
-          <span class="map-arrow">‹</span>
-        </button>
-        <div class="map-body">
-          <div class="panel-header-row">
-            <span class="panel-title">صيد السمك Scripts</span>
-            <span class="panel-count">10 سكربتات</span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" type="button" onclick="setFilter(this, 'card-fishing', 'all')">الكل (10)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-fishing', 'key')">بكود (5)</button>
-            <button class="filter-btn" type="button" onclick="setFilter(this, 'card-fishing', 'keyless')">بدون كود (5)</button>
-          </div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Fishing Pro Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">صيد تلقائي متقدم وتطوير الصنارات.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/pro-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Rare Fish & Zone TP .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">التنقل لمناطق الصيد والبحث عن الأسماك النادرة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/zones.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Fast Money Farm & Rod Upgrade .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">جمع الأرباح بسرعة وتطوير الصنارة والطعوم.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/money-farm.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Fish Radar & Mutation ESP .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">رادار للأسماك والطفرات المميزة.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/radar.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="key"><div class="script-head"><span class="script-name">Fishing V2 Hub .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-key">بكود (Key)</span></div></div><p class="script-desc">قائمة متكاملة لصيد السمك والبيع السريع.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/v2.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Fish Keyless Hub .1</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">صيد تلقائي مباشر بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/keyless-hub.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Instant Reel & Cast Keyless .2</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">رمي وسحب الصنارة بسرعة بدون مفتاح.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/keyless-reel.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Auto Sell Fish Keyless .3</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">بيع الأسماك تلقائياً بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/keyless-sell.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Rod & Bait Helper Keyless .4</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">مساعدة في الصنارة والطعوم بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/keyless-rods.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
-          <div class="script-item" data-type="keyless"><div class="script-head"><span class="script-name">Anti AFK Fishing Keyless .5</span><div class="badges-group"><span class="badge-verified">Verified ✓</span><span class="badge-keyless">بدون كود (Keyless)</span></div></div><p class="script-desc">استمرار الصيد دون فصل بسبب الخمول بدون كود.</p><div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/nexus-scripts/fishing/main/keyless-afk.lua"))()</div><button class="copy-script-btn" type="button" onclick="copyCode(this)">نسخ السكريبت</button></div>
+        <div class="ip-val">
+          <span>Port: 32380</span>
+          <button class="copy-btn" onclick="copyText('32380')">نسخ Port</button>
         </div>
       </div>
     </div>
 
-    <footer class="bottom-bar">
-      <span class="rainbow-text color-cycle">NEXUS NETWORK</span>
-      <a class="discord-pill rainbow-text color-cycle" href="https://discord.gg/t3a5uuKTC" target="_blank" rel="noopener noreferrer">Discord Server</a>
-    </footer>
-  </div>
+    <div class="hero-actions">
+      <a href="https://discord.gg/PYdk6ftKJ" target="_blank" class="btn btn-primary">انضم إلى الديسكورد</a>
+      <button class="btn btn-gold" onclick="openModal()">نظام التذاكر والدعم</button>
+    </div>
 
-  <div class="ad-modal-backdrop" id="adModalBackdrop">
-    <div class="ad-modal-card">
-      <div class="ad-modal-top">
-        <span id="adTimerLabel" style="font-size: 13px; color: #e2e8f0; font-weight: 700;">10s</span>
-        <button class="ad-close-btn" id="adCloseBtn" type="button" onclick="closeAdModal()" disabled>×</button>
+    <div class="stats">
+      <div class="stat-box"><div class="num">917+</div><div class="label">عضو في الديسكورد</div></div>
+      <div class="stat-box"><div class="num">100</div><div class="label">سعة السيرفر</div></div>
+      <div class="stat-box"><div class="num">23 ms</div><div class="label">متوسط البينج</div></div>
+      <div class="stat-box"><div class="num">1.21+</div><div class="label">الإصدار (Paper 26.2)</div></div>
+      <div class="stat-box"><div class="num">Cracked</div><div class="label">مفعل (مكركة وأصلية)</div></div>
+    </div>
+  </main>
+
+  <section id="events">
+    <div class="sec-title">
+      <h2>الأخبار و<span>الفعاليات</span></h2>
+      <p>أحدث المسابقات والأحداث الجارية داخل ALG SMP</p>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="border-color: rgba(255,42,60,0.4);">
+        <h3>🎬 فعالية الفيديو الكبرى (ALG SMP)</h3>
+        <ul>
+          <li><strong>الجائزة:</strong> بيس محمية بالباريير لا أحد يقدر يدخلها غيرك!</li>
+          <li><strong>المطلوب:</strong> صوّر فيديو قصير عن السيرفر، اذكر الـ IP (<code>alg.halix.gg</code>)، واعمل منشن لحساب السيرفر على تيك توك أو يوتيوب.</li>
+          <li><strong>الفائز:</strong> صاحب أعلى عدد مشاهدات (ممنوع شراء المشاهدات أو البوتات).</li>
+        </ul>
       </div>
-
-      <div class="ad-reward-box">
-        <h3>أول ما تخش الديسكورد تربح 100 روبوكس</h3>
-        <p style="font-size: 13px; color: #d1fae5;">Join Discord and get 100 ROBUX!</p>
+      <div class="card" style="border-color: rgba(255,184,0,0.4);">
+        <h3>🔥 هدف الـ 1000 عضو</h3>
+        <ul>
+          <li>وصلنا الآن إلى <strong>917 عضو</strong> في الديسكورد — باقي عدد قليل جداً على الـ 1000!</li>
+          <li>عند الوصول لـ 1000 عضو، سيتم إطلاق فعالية كبرى على <strong>100m كريدت</strong>.</li>
+          <li>تنويه لأصحاب رتبة <strong>Media</strong>: يرجى الالتزام بنشر فيديو وإرسال الرابط في التكت.</li>
+        </ul>
       </div>
+    </div>
+  </section>
+  <section id="leaderboard">
+    <div class="sec-title">
+      <h2>لوحة <span>المتصدرين</span></h2>
+      <p>أقوى اللاعبين داخل السيرفر وفي نظام الكوينز</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('coins', this)">🏆 ALG Coin Leaderboard</button>
+      <button class="tab-btn" onclick="switchTab('money', this)">💰 أغنى اللاعبين ($ Money)</button>
+    </div>
 
-      <div class="ad-mc-box">
-        <strong>سيرفر ماين كرافت للبدروك (Bedrock)</strong><br />
-        <span style="color: #93c5fd;">IP: play.nexusnetwork.mc | Port: 19132</span>
+    <div id="tab-coins" class="tab-content active">
+      <div class="lb-wrap">
+        <table>
+          <thead>
+            <tr><th>المركز</th><th>اللاعب</th><th>الرصيد (Coins)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank-1">#1</td><td>@ALG MC</td><td>100,100</td></tr>
+            <tr><td class="rank-2">#2</td><td>@Domyxx</td><td>400</td></tr>
+            <tr><td class="rank-3">#3</td><td>@Xscores_1YT</td><td>300</td></tr>
+            <tr><td>#4</td><td>@Fajax3</td><td>300</td></tr>
+            <tr><td>#5</td><td>@Fwz</td><td>200</td></tr>
+            <tr><td>#6</td><td>@Manager | AlgamerMina</td><td>100</td></tr>
+            <tr><td>#7</td><td>@alfars4735</td><td>100</td></tr>
+          </tbody>
+        </table>
       </div>
+    </div>
 
-      <div class="ad-actions">
-        <span class="rainbow-text color-cycle">NEXUS NETWORK</span>
-        <a class="discord-pill rainbow-text color-cycle" href="https://discord.gg/t3a5uuKTC" target="_blank" rel="noopener noreferrer">Discord Server</a>
+    <div id="tab-money" class="tab-content">
+      <div class="lb-wrap">
+        <table>
+          <thead>
+            <tr><th>المركز</th><th>اللاعب</th><th>الرصيد ($ Money)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank-1">#1</td><td>oEverest</td><td>$558.86K</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="sec-title">
+      <h2>قوانين <span>السيرفر</span></h2>
+      <p>عدم قراءتك للقوانين لا يمنعك من تلقي العقوبة</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1 • الاحترام</h3>
+        <ul>
+          <li>ممنوع السب، الإهانة، التنمر أو التحرش.</li>
+          <li>احترم جميع الأعضاء وتجنب إثارة المشاكل والفتن.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2 • المحتوى</h3>
+        <ul>
+          <li>ممنوع المحتوى الإباحي، العنصري، أو العنيف غير المناسب.</li>
+          <li>ممنوع أي محتوى مخالف لقوانين Discord.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3 • الإعلانات والروابط</h3>
+        <ul>
+          <li>ممنوع نشر روابط مشبوهة أو سبام.</li>
+          <li>ممنوع الإعلان عن سيرفرات أخرى أو في الخاص بدون إذن.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4 • السبام واستغلال الثغرات</h3>
+        <ul>
+          <li>ممنوع إغراق الشات بالرسائل أو المنشنات.</li>
+          <li>ممنوع استغلال الثغرات أو الأخطاء للحصول على ميزة.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>5 • الأمان والخصوصية</h3>
+        <ul>
+          <li>ممنوع نشر معلوماتك أو معلومات الآخرين الخاصة.</li>
+          <li>ممنوع الاحتيال أو انتحال شخصية الإدارة.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6 • الإدارة والعقوبات</h3>
+        <ul>
+          <li>يمنع إزعاج الإدارة أو الضغط عليها لتغيير القرارات.</li>
+          <li>الإدارة العليا لها الكلمة الأخيرة في القرارات الإدارية.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="staff">
+    <div class="sec-title">
+      <h2>الطاقم <span>الإداري</span></h2>
+      <p>الفريق المسؤول عن إدارة وتطوير مجتمع ALG MC</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><span class="role-tag r-owner">Owner</span><h3>ALG MC</h3><p style="color:var(--muted);">المالك والمؤسس</p></div>
+      <div class="card"><span class="role-tag r-manager">Manager</span><h3>AlgamerMina</h3><p style="color:var(--muted);">إدارة وتطوير (DEV)</p></div>
+      <div class="card"><span class="role-tag r-manager">Manager</span><h3>عَبْدِ الرَّحْمَنِ</h3><p style="color:var(--muted);">إدارة المجتمع</p></div>
+      <div class="card"><span class="role-tag r-mod">MOD</span><h3>songogo3</h3><p style="color:var(--muted);">مشرف السيرفر</p></div>
+      <div class="card"><span class="role-tag r-helper">Helper</span><h3>ThatMidLight</h3><p style="color:var(--muted);">مساعد ودعم</p></div>
+      <div class="card"><span class="role-tag r-helper">Helper</span><h3>Venom</h3><p style="color:var(--muted);">مساعد ودعم</p></div>
+      <div class="card"><span class="role-tag r-bot">Official Bot</span><h3>ALG System</h3><p style="color:var(--muted);">نظام السيرفر والأوامر</p></div>
+      <div class="card"><span class="role-tag r-bot">Official Bot</span><h3>ALG Tickets</h3><p style="color:var(--muted);">نظام التذاكر والشكاوى</p></div>
+      <div class="card"><span class="role-tag r-manager">Store</span><h3>المتجر الرسمي</h3><p style="color:var(--muted);">قريباً — رتب ومميزات حصرية</p></div>
+    </div>
+  </section>
+  <!-- Ticket Modal -->
+  <div class="modal-bg" id="ticketModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <h3>🎫 نظام التذاكر — ALG Community</h3>
+      <p>لفتح تذكرة دعم فني، شكوى، أو إرسال رابط فيديو الفعالية، توجه مباشرة إلى قناة التذاكر في سيرفر الديسكورد الرسمي.</p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-gold" onclick="closeModal()">إغلاق</button>
+        <a href="https://discord.gg/PYdk6ftKJ" target="_blank" class="btn btn-primary">فتح الديسكورد</a>
       </div>
     </div>
   </div>
 
-  <div class="toast-popup" id="toastPopup">تم النسخ!</div>
+  <div id="toast">تم النسخ بنجاح!</div>
+
+  <footer>
+    <p>© 2026 <strong>ALG MC Community</strong> — جميع الحقوق محفوظة.</p>
+  </footer>
 
   <script>
-    function toggleMap(cardId) {
-      var card = document.getElementById(cardId);
-      if (card) {
-        card.classList.toggle("open");
-      }
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = 'تم النسخ: ' + text;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
     }
 
-    function setFilter(btn, cardId, type) {
-      var card = document.getElementById(cardId);
-      if (!card) return;
-      var btns = card.querySelectorAll(".filter-btn");
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.remove("active");
-      }
-      btn.classList.add("active");
-
-      var items = card.querySelectorAll(".script-item");
-      for (var j = 0; j < items.length; j++) {
-        var itemType = items[j].getAttribute("data-type");
-        if (type === "all" || itemType === type) {
-          items[j].classList.remove("hidden-by-filter");
-        } else {
-          items[j].classList.add("hidden-by-filter");
-        }
-      }
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
     }
 
-    function showToast(msg) {
-      var toast = document.getElementById("toastPopup");
-      toast.textContent = msg || "تم النسخ!";
-      toast.classList.add("show");
-      setTimeout(function () {
-        toast.classList.remove("show");
-      }, 1500);
-    }
-
-    function copyCode(btn) {
-      var item = btn.closest(".script-item");
-      var codeBox = item ? item.querySelector(".code-box") : null;
-      var codeText = codeBox ? codeBox.textContent : "";
-      if (!codeText) return;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(codeText).then(function () {
-          showToast("تم نسخ السكريبت!");
-        }).catch(function () {
-          fallbackCopy(codeText);
-        });
-      } else {
-        fallbackCopy(codeText);
-      }
-    }
-
-    function fallbackCopy(text) {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("تم نسخ السكريبت!");
-    }
-
-    var COLORS = ["#ff4d6d", "#00f5d4", "#ffd166", "#4cc9f0", "#c77dff", "#80ed99", "#ff9f1c", "#f72585"];
-    setInterval(function () {
-      var c1 = COLORS[Math.floor(Math.random() * COLORS.length)];
-      var c2 = COLORS[Math.floor(Math.random() * COLORS.length)];
-      var targets = document.querySelectorAll(".color-cycle");
-      for (var i = 0; i < targets.length; i++) {
-        targets[i].style.color = c1;
-        targets[i].style.textShadow = "0 0 12px " + c2;
-      }
-    }, 850);
-
-    var adCountdownInterval = null;
-    var nextAdSeconds = 30;
-    var adBarStatus = document.getElementById("adBarStatus");
-
-    setInterval(function () {
-      var modal = document.getElementById("adModalBackdrop");
-      if (modal && !modal.classList.contains("open")) {
-        nextAdSeconds -= 1;
-        if (nextAdSeconds <= 0) {
-          nextAdSeconds = 30;
-          openAdModal();
-        } else if (adBarStatus) {
-          adBarStatus.textContent = "إعلان كل 30 ث • القادم خلال " + nextAdSeconds + " ث";
-        }
-      }
-    }, 1000);
-
-    function closeAdModal() {
-      var closeBtn = document.getElementById("adCloseBtn");
-      if (closeBtn && closeBtn.disabled) return;
-      var modal = document.getElementById("adModalBackdrop");
-      if (modal) modal.classList.remove("open");
-      if (adCountdownInterval) {
-        clearInterval(adCountdownInterval);
-        adCountdownInterval = null;
-      }
-      nextAdSeconds = 30;
-      if (adBarStatus) {
-        adBarStatus.textContent = "إعلان كل 30 ث • القادم خلال " + nextAdSeconds + " ث";
-      }
-    }
-
-    function openAdModal() {
-      var elapsed = 0;
-      var duration = 10;
-      var unlockAt = 5;
-
-      var label = document.getElementById("adTimerLabel");
-      var closeBtn = document.getElementById("adCloseBtn");
-      var modal = document.getElementById("adModalBackdrop");
-
-      closeBtn.disabled = true;
-      label.textContent = "10s (إغلاق بعد 5s)";
-      modal.classList.add("open");
-
-      if (adCountdownInterval) clearInterval(adCountdownInterval);
-      adCountdownInterval = setInterval(function () {
-        elapsed += 1;
-        var left = duration - elapsed;
-
-        if (elapsed >= unlockAt) {
-          closeBtn.disabled = false;
-        }
-
-        if (left > 0) {
-          if (elapsed < unlockAt) {
-            label.textContent = left + "s (إغلاق بعد " + (unlockAt - elapsed) + "s)";
-          } else {
-            label.textContent = left + "s (يمكن الإغلاق)";
-          }
-        } else {
-          closeBtn.disabled = false;
-          closeAdModal();
-        }
-      }, 1000);
-    }
+    function openModal() { document.getElementById('ticketModal').classList.add('open'); }
+    function closeModal() { document.getElementById('ticketModal').classList.remove('open'); }
   </script>
 </body>
-  </html>
-  
+</html>
